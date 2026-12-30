@@ -40,7 +40,7 @@ RUN curl -fsSL -o /usr/share/silero-vad.bin \
 COPY --from=build /app /opt/whisper.cpp
 COPY rootfs /
 
-# The first start downloads up to 600 MB before the port opens
+# The first start downloads up to 1.1 GB before the port opens
 HEALTHCHECK --start-period=60m --start-interval=5s --interval=30s \
     CMD echo '{ "type": "describe" }' \
         | nc -w 1 localhost 10300 \

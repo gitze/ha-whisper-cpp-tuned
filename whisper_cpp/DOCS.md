@@ -21,12 +21,16 @@ The processor needs AVX2, which Intel and AMD have offered since about 2013 and 
 | `small-de` | 175 MB | 14.0 % / 10.7 % | 0.25 s |
 | `medium-de` | 539 MB | 8.6 % / 6.1 % | 0.6 s |
 | `turbo-de` | 574 MB | 7.1 % / 5.0 % | 0.7 s |
+| `tiny` | 44 MB | 40.7 % / 31.2 % | not measured |
 | `base` | 60 MB | 29.9 % / 20.5 % | 0.5 s |
 | `small` | 190 MB | 15.4 % / 10.1 % | 1.7 s |
 | `medium` | 539 MB | 9.9 % / 6.1 % | 5.6 s |
 | `turbo` | 574 MB | 7.5 % / 4.3 % | not measured |
+| `large-v3` | 1.1 GB | not measured | not measured |
 
 Wrong words: German sentences of Common Voice / FLEURS. These sentences are much harder than typical commands. Time: median of short German commands on an Intel i7-14700 with 6 threads. Slower processors take longer, the log shows how long each of your commands took.
+
+The names without `-de` are the original Whisper models of OpenAI, for all languages. `large-v3` is the largest one and too slow for voice commands on most processors.
 
 The `-de` models only understand German. They are trained so that they only have to process the length of your sentence. The original models always process a window of 30 seconds, which is why they are slower.
 
@@ -91,5 +95,5 @@ Audio is processed on your device. The app only connects to huggingface.co, when
 ## Licenses
 
 - This app: MIT License
-- Original models of OpenAI (`base`, `small`, `medium`, `turbo`): MIT License
+- Original models of OpenAI (all without `-de`): MIT License
 - Models with `-de`: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), **not for commercial use**, for example in a business or a paid service
