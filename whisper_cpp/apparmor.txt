@@ -1,0 +1,41 @@
+# https://contributors.home-assistant.io/apps/guides/security/
+#include <tunables/global>
+
+profile whisper_cpp flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Stopping the app and its services
+  signal (send, receive) peer=@{profile_name},
+  signal (receive) peer=unconfined,
+  signal (receive) peer=runc,
+  signal (receive) peer=crun,
+
+  # S6-Overlay
+  capability chown,
+  capability dac_override,
+  capability fowner,
+  capability kill,
+  capability setgid,
+  capability setuid,
+
+  # Wyoming, whisper-server, Supervisor, model download
+  network inet,
+  network inet6,
+  network netlink raw,
+  network unix stream,
+
+  # Read and run everything in the image
+  /** rmix,
+
+  # Write only here
+  /data/{,**} rwk,
+  /dev/{,**} rw,
+  /run/{,**} rwlk,
+  /tmp/{,**} rwk,
+  owner /proc/** rw,
+
+  deny /proc/sys/** w,
+  deny /proc/sysrq-trigger rwklx,
+  deny /proc/kcore rwklx,
+  deny /sys/** wklx,
+}

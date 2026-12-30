@@ -1,0 +1,48 @@
+configuration:
+  model:
+    name: Modell
+    description: >-
+      Modelle mit "-de" sind auf kurze deutsche Befehle trainiert und verstehen
+      nur Deutsch. Die anderen sind die mehrsprachigen Originale von OpenAI.
+      "auto" wählt medium-de für Deutsch und small für alle anderen Sprachen.
+      Das Modell wird beim nächsten Start heruntergeladen.
+  language:
+    name: Sprache
+    description: Die Sprache, die du sprichst.
+  prompt:
+    name: Prompt
+    description: >-
+      Optionale Liste schwer erkennbarer Wörter, zum Beispiel die Namen deiner
+      Lampen und Räume, mit Komma getrennt. Kurz halten.
+  threads:
+    name: Threads
+    description: Anzahl CPU-Threads, 0 wählt bis zu 6. Mehr ist selten schneller.
+  noise_filter:
+    name: Geräuschfilter
+    description: >-
+      Liefert keinen Text bei Geräusch, Musik, wiederholtem Prompt und, mit den
+      "-de"-Modellen, bei Sprache in anderen Sprachen.
+  save_audio:
+    name: Aufnahmen speichern
+    description: >-
+      Behält die letzten 500 Sprachbefehle als Audiodateien im Datenordner
+      dieser App. Sie sind nicht Teil der Backups. Ausschalten löscht
+      vorhandene Aufnahmen nicht.
+  custom_model:
+    name: Eigenes Modell
+    description: >-
+      Dateiname deines eigenen Modells im ggml-Format (.bin) im
+      Konfigurationsordner dieser App. Gilt nur mit dem Modell "custom".
+  custom_audio_ctx:
+    name: Fenster des eigenen Modells
+    description: >-
+      Kleinstes Encoder-Fenster, für das dein Modell trainiert ist, zum
+      Beispiel 384. Für normale Whisper-Modelle auf 0 lassen, sie erfinden mit
+      verkürztem Fenster Text.
+  report_url:
+    name: Melde-Adresse
+    description: >-
+      Optionale Adresse, die die Dauer jeder Erkennung als JSON erhält
+      ({"stt_ms": 580}). Der erkannte Text wird nicht gesendet.
+network:
+  10300/tcp: Wyoming-Protokoll. Für Home Assistant auf demselben System nicht nötig.

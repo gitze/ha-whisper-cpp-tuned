@@ -1,0 +1,48 @@
+configuration:
+  model:
+    name: Model
+    description: >-
+      Models with "-de" are trained for short German commands and only
+      understand German. The others are the original multilingual models from
+      OpenAI. "auto" selects medium-de for German and small for all other
+      languages. The model is downloaded at the next start.
+  language:
+    name: Language
+    description: The language you speak.
+  prompt:
+    name: Prompt
+    description: >-
+      Optional list of words that are hard to recognize, for example the names
+      of your lamps and rooms, separated by commas. Keep it short.
+  threads:
+    name: Threads
+    description: Number of CPU threads, 0 selects up to 6. More is rarely faster.
+  noise_filter:
+    name: Noise filter
+    description: >-
+      Returns no text for noise, music, repeated prompts and, with the
+      "-de" models, for speech in other languages.
+  save_audio:
+    name: Save recordings
+    description: >-
+      Keeps the last 500 voice commands as audio files in the data folder of
+      this app. They are not part of backups. Turning this off does not delete
+      existing recordings.
+  custom_model:
+    name: Custom model
+    description: >-
+      File name of your own model in ggml format (.bin) in the configuration
+      folder of this app. Only used with the model "custom".
+  custom_audio_ctx:
+    name: Window of the custom model
+    description: >-
+      Smallest encoder window your model was trained for, for example 384.
+      Leave it at 0 for normal Whisper models, they invent text with a
+      shortened window.
+  report_url:
+    name: Report URL
+    description: >-
+      Optional address that receives the duration of every recognition as JSON
+      ({"stt_ms": 580}). The recognized text is not sent.
+network:
+  10300/tcp: Wyoming protocol. Not needed for Home Assistant on the same system.

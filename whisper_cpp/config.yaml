@@ -1,0 +1,38 @@
+# https://contributors.home-assistant.io/apps/reference/configuration/
+name: Whisper.cpp Tuned
+version: "0.1.0"
+slug: whisper_cpp
+description: Local speech-to-text for Assist on the CPU, with a tuned whisper.cpp and models trained for German commands
+url: https://github.com/gitze/ha-whisper-cpp-tuned/tree/main/whisper_cpp
+image: ghcr.io/gitze/ha-whisper-cpp-tuned
+stage: experimental
+arch:
+  - amd64
+init: false
+discovery:
+  - wyoming
+map:
+  - type: app_config
+    read_only: true
+backup_exclude:
+  - "models*"
+  - "recordings*"
+ports:
+  10300/tcp: null
+options:
+  model: auto
+  language: de
+  prompt: ""
+  threads: 0
+  noise_filter: true
+  save_audio: false
+schema:
+  model: list(auto|tiny-de|base-de|small-de|medium-de|turbo-de|base|small|medium|turbo|custom)
+  language: list(af|am|ar|as|az|ba|be|bg|bn|bo|br|bs|ca|cs|cy|da|de|el|en|es|et|eu|fa|fi|fo|fr|gl|gu|ha|haw|he|hi|hr|ht|hu|hy|id|is|it|ja|jw|ka|kk|km|kn|ko|la|lb|ln|lo|lt|lv|mg|mi|mk|ml|mn|mr|ms|mt|my|ne|nl|nn|no|oc|pa|pl|ps|pt|ro|ru|sa|sd|si|sk|sl|sn|so|sq|sr|su|sv|sw|ta|te|tg|th|tk|tl|tr|tt|uk|ur|uz|vi|yi|yo|yue|zh)
+  prompt: str?
+  threads: int(0,64)
+  noise_filter: bool
+  save_audio: bool
+  custom_model: match(^[A-Za-z0-9][A-Za-z0-9._-]*\.bin$)?
+  custom_audio_ctx: int(0,1500)?
+  report_url: url?

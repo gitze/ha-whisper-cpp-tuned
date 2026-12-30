@@ -1,0 +1,4 @@
+# https://contributors.home-assistant.io/apps/guides/repository/
+name: Whisper.cpp Tuned
+url: https://github.com/gitze/ha-whisper-cpp-tuned
+maintainer: gitze <8182532+gitze@users.noreply.github.com>

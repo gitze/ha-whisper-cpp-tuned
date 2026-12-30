@@ -1,0 +1,32 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# ==============================================================================
+# Downloads the model when needed and starts whisper-server
+# ==============================================================================
+declare language model threads
+
+if [[ "$(uname -m)" == "x86_64" ]] && ! grep -qw avx2 /proc/cpuinfo; then
+    bashio::log.warning "The CPU does not offer AVX2, speech recognition will be very slow."
+    bashio::log.warning "In a virtual machine, set the CPU type to 'host'."
+fi
+
+model=$(/opt/venv/bin/python3 /usr/lib/whisper_cpp/models.py) || bashio::exit.nok "No model, see above."
+language=$(bashio::config 'language')
+threads=$(bashio::config 'threads')
+if [[ "${threads}" -eq 0 ]]; then
+    # More than 6 threads bring nothing, memory is the limit
+    threads=$(nproc)
+    threads=$((threads > 6 ? 6 : threads))
+fi
+
+# Features of the tuned whisper.cpp: speculative decoding, language detection without an extra pass
+export WHISPER_SPEC=8 WHISPER_SPEC_MIN_N=1
+if [[ "${language}" == "de" ]] && bashio::config.true 'noise_filter'; then
+    export WHISPER_LANG_GUESS=de
+fi
+
+bashio::log.info "Starting whisper.cpp with $(basename "${model}") and ${threads} threads"
+exec /opt/whisper.cpp/whisper-server \
+    --model "${model}" --language "${language}" --threads "${threads}" --beam-size 1 \
+    --host 127.0.0.1 --port 8910 > /dev/null

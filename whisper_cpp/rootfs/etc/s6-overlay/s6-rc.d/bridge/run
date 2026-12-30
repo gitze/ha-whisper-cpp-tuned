@@ -1,0 +1,20 @@
+#!/command/with-contenv bashio
+# vim: ft=bash
+# shellcheck shell=bash
+# ==============================================================================
+# Starts the Wyoming server and announces it to Home Assistant
+# ==============================================================================
+
+# In the background and not as a oneshot service: s6 cannot stop the app while a
+# oneshot waits, and the port only opens after the model is downloaded and loaded
+(
+    until nc -z localhost 10300; do sleep 0.5; done
+    config=$(bashio::var.json uri "tcp://$(hostname):10300")
+    if bashio::discovery "wyoming" "${config}" > /dev/null; then
+        bashio::log.info "Sent discovery information to Home Assistant."
+    else
+        bashio::log.error "Discovery message to Home Assistant failed!"
+    fi
+) &
+
+exec /opt/venv/bin/python3 /usr/lib/whisper_cpp/bridge.py
