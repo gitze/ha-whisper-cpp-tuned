@@ -67,10 +67,10 @@ class Filters(unittest.TestCase):
 
 class Models(unittest.TestCase):
     def test_auto(self):
-        self.assertEqual(models.model_name({"model": "auto", "language": "de"}), "medium-de")
-        self.assertEqual(models.model_name({"model": "auto", "language": "fr"}), "small")
+        self.assertEqual(models.model_name({"model": "auto", "language": "de"}), "tuned-medium-de")
+        self.assertEqual(models.model_name({"model": "auto", "language": "fr"}), "original-small")
         with self.assertRaises(SystemExit):
-            models.model_name({"model": "small-de", "language": "en"})
+            models.model_name({"model": "tuned-small-de", "language": "en"})
 
     def test_options_match_table(self):
         config = (Path(__file__).parents[1] / "whisper_cpp/config.yaml").read_text()

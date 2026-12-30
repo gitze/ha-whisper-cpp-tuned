@@ -1,6 +1,6 @@
 # https://contributors.home-assistant.io/apps/reference/configuration/
 name: Whisper.cpp Tuned
-version: "0.2.0"
+version: "0.3.0"
 slug: whisper_cpp
 description: Local speech-to-text for Assist on the CPU, with a tuned whisper.cpp and models trained for German commands
 url: https://github.com/gitze/ha-whisper-cpp-tuned/tree/main/whisper_cpp
@@ -27,7 +27,7 @@ options:
   noise_filter: true
   save_audio: false
 schema:
-  model: list(auto|tiny-de|base-de|small-de|medium-de|turbo-de|tiny|base|small|medium|turbo|large-v3|custom)
+  model: list(auto|tuned-tiny-de|tuned-base-de|tuned-small-de|tuned-medium-de|tuned-turbo-de|original-tiny|original-base|original-small|original-medium|original-turbo|original-large-v3|custom)
   language: list(af|am|ar|as|az|ba|be|bg|bn|bo|br|bs|ca|cs|cy|da|de|el|en|es|et|eu|fa|fi|fo|fr|gl|gu|ha|haw|he|hi|hr|ht|hu|hy|id|is|it|ja|jw|ka|kk|km|kn|ko|la|lb|ln|lo|lt|lv|mg|mi|mk|ml|mn|mr|ms|mt|my|ne|nl|nn|no|oc|pa|pl|ps|pt|ro|ru|sa|sd|si|sk|sl|sn|so|sq|sr|su|sv|sw|ta|te|tg|th|tk|tl|tr|tt|uk|ur|uz|vi|yi|yo|yue|zh)
   prompt: str?
   threads: int(0,64)

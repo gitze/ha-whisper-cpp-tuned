@@ -2,10 +2,10 @@ configuration:
   model:
     name: Model
     description: >-
-      Models with "-de" are trained for short German commands and only
-      understand German. The others are the original multilingual models from
-      OpenAI. "auto" selects medium-de for German and small for all other
-      languages. The model is downloaded at the next start.
+      "tuned" models are trained for short commands, those with "-de" only
+      understand German. "original" are the multilingual models from OpenAI.
+      "auto" selects tuned-medium-de for German and original-small for all
+      other languages. The model is downloaded at the next start.
   language:
     name: Language
     description: The language you speak.

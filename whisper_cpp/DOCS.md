@@ -4,7 +4,7 @@
 
 1. Install the app and start it. The first start downloads the model, 540 MB with the default for German. The log shows when it is ready.
 2. Home Assistant discovers the app. Go to **Settings** > **Devices & services** and add the discovered **Wyoming Protocol** integration.
-3. Go to **Settings** > **Voice assistants**, open your assistant, and select **whisper.cpp** as speech-to-text.
+3. Go to **Settings** > **Voice assistants**, open your assistant, and select **whisper.cpp tuned** as speech-to-text.
 
 The processor needs AVX2, which Intel and AMD have offered since about 2013 and 2015. In a virtual machine, for example with Proxmox, set the CPU type to `host`. Otherwise the app cannot use the fast instructions and recognition takes many times longer.
 
@@ -12,27 +12,27 @@ The processor needs AVX2, which Intel and AMD have offered since about 2013 and 
 
 ### Model
 
-`auto` selects `medium-de` for German and `small` for every other language. On a slow processor, try `small-de`.
+`auto` selects `tuned-medium-de` for German and `original-small` for every other language. On a slow processor, try `tuned-small-de`.
 
 | Model | Download | Wrong words | Time per command |
 | --- | --- | --- | --- |
-| `tiny-de` | 44 MB | 36.0 % / 30.5 % | 0.11 s |
-| `base-de` | 55 MB | 25.8 % / 20.4 % | 0.13 s |
-| `small-de` | 175 MB | 14.0 % / 10.7 % | 0.25 s |
-| `medium-de` | 539 MB | 8.6 % / 6.1 % | 0.6 s |
-| `turbo-de` | 574 MB | 7.1 % / 5.0 % | 0.7 s |
-| `tiny` | 44 MB | 40.7 % / 31.2 % | not measured |
-| `base` | 60 MB | 29.9 % / 20.5 % | 0.5 s |
-| `small` | 190 MB | 15.4 % / 10.1 % | 1.7 s |
-| `medium` | 539 MB | 9.9 % / 6.1 % | 5.6 s |
-| `turbo` | 574 MB | 7.5 % / 4.3 % | not measured |
-| `large-v3` | 1.1 GB | not measured | not measured |
+| `tuned-tiny-de` | 44 MB | 36.0 % / 30.5 % | 0.11 s |
+| `tuned-base-de` | 55 MB | 25.8 % / 20.4 % | 0.13 s |
+| `tuned-small-de` | 175 MB | 14.0 % / 10.7 % | 0.25 s |
+| `tuned-medium-de` | 539 MB | 8.6 % / 6.1 % | 0.6 s |
+| `tuned-turbo-de` | 574 MB | 7.1 % / 5.0 % | 0.7 s |
+| `original-tiny` | 44 MB | 40.7 % / 31.2 % | not measured |
+| `original-base` | 60 MB | 29.9 % / 20.5 % | 0.5 s |
+| `original-small` | 190 MB | 15.4 % / 10.1 % | 1.7 s |
+| `original-medium` | 539 MB | 9.9 % / 6.1 % | 5.6 s |
+| `original-turbo` | 574 MB | 7.5 % / 4.3 % | not measured |
+| `original-large-v3` | 1.1 GB | not measured | not measured |
 
 Wrong words: German sentences of Common Voice / FLEURS. These sentences are much harder than typical commands. Time: median of short German commands on an Intel i7-14700 with 6 threads. Slower processors take longer, the log shows how long each of your commands took.
 
-The names without `-de` are the original Whisper models of OpenAI, for all languages. `large-v3` is the largest one and too slow for voice commands on most processors.
+The `original-` models are the Whisper models of OpenAI, for all languages. `original-large-v3` is the largest one and too slow for voice commands on most processors.
 
-The `-de` models only understand German. They are trained so that they only have to process the length of your sentence. The original models always process a window of 30 seconds, which is why they are slower.
+The `tuned-` models are trained by this project. Those with `-de` only understand German. They are trained so that they only have to process the length of your sentence. The original models always process a window of 30 seconds, which is why they are slower.
 
 Only the selected model is kept. When you change the model, the old one is deleted after the new one is downloaded and verified.
 
@@ -44,7 +44,7 @@ Only the selected model is kept. When you change the model, the old one is delet
 
 ### Language
 
-The language you speak, for example `de` or `en`. The `-de` models need `de`.
+The language you speak, for example `de` or `en`. The `tuned-…-de` models need `de`.
 
 ### Prompt
 
@@ -60,7 +60,7 @@ Whisper always wants to write something, even when nobody speaks. The filter ret
 
 - there is no speech in the recording,
 - the text only repeats the prompt,
-- you use a `-de` model and somebody speaks another language, for example on TV.
+- you use a `tuned-…-de` model and somebody speaks another language, for example on TV.
 
 In rare cases it also drops a real command, mostly a very short or quiet one. Turn it off if this happens to you.
 

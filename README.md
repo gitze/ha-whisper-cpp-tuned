@@ -13,7 +13,7 @@ You need Home Assistant OS and a 64-bit Intel or AMD processor with AVX2.
 1. Select the button above. By hand: **Settings** > **Apps** > **Install app**, then **Repositories** in the top-right menu, and add `https://github.com/gitze/ha-whisper-cpp-tuned`.
 2. Install **Whisper.cpp Tuned** and start it. The first start downloads the model.
 3. Add the discovered **Wyoming Protocol** integration under **Settings** > **Devices & services**.
-4. Select **whisper.cpp** as speech-to-text in your voice assistant.
+4. Select **whisper.cpp tuned** as speech-to-text in your voice assistant.
 
 All options are explained in the [documentation](whisper_cpp/DOCS.md).
 

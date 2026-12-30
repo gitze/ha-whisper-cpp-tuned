@@ -2,9 +2,10 @@ configuration:
   model:
     name: Modell
     description: >-
-      Modelle mit "-de" sind auf kurze deutsche Befehle trainiert und verstehen
-      nur Deutsch. Die anderen sind die mehrsprachigen Originale von OpenAI.
-      "auto" wählt medium-de für Deutsch und small für alle anderen Sprachen.
+      "tuned" sind auf kurze Befehle trainiert, die Modelle mit "-de" verstehen
+      nur Deutsch. "original" sind die mehrsprachigen Modelle von OpenAI.
+      "auto" wählt tuned-medium-de für Deutsch und original-small für alle
+      anderen Sprachen.
       Das Modell wird beim nächsten Start heruntergeladen.
   language:
     name: Sprache

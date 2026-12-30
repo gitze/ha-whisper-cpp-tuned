@@ -135,7 +135,7 @@ async def main() -> None:
     name = models.model_name(options)
     author = Attribution(name="gitze", url="https://github.com/gitze/ha-whisper-cpp-tuned")
     info = Info(asr=[AsrProgram(
-        name="whisper.cpp", description="Whisper.cpp Tuned", attribution=author, installed=True, version=None,
+        name="whisper.cpp tuned", description="Whisper.cpp Tuned", attribution=author, installed=True, version=None,
         models=[AsrModel(name=name, description=name, attribution=author, installed=True, version=None, languages=[options["language"]])],
     )])
 
